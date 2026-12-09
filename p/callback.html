@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Motivationzio Uploader — Connected</title></head>
+<body style="font-family:sans-serif;text-align:center;padding:40px;">
+<h1>Motivationzio Uploader</h1>
+<p id="msg">Waiting for TikTok authorization code...</p>
+<p id="code" style="font-size:22px;font-weight:bold;word-break:break-all;"></p>
+<script>
+var q = new URLSearchParams(window.location.search);
+var c = q.get('code');
+if (c) {
+  document.getElementById('msg').textContent = 'Authorization code received. Copy this code and send it to finish connecting:';
+  document.getElementById('code').textContent = c;
+} else {
+  document.getElementById('msg').textContent = 'No code found in this link.';
+}
+</script>
+</body></html>
